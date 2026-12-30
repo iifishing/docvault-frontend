@@ -36,6 +36,9 @@
     "placeholderScoped": "输入关键字…",
     "clear": "清空",
     "closeAria": "关闭",
+    "aiHeading": "智能检索与知识库问答",
+    "aiSearchDefault": "打开 AI 知识问答（权限下推混合检索 + PDF 页码溯源）",
+    "aiSearchWithKeyword": "在 AI 知识库中检索并问答「{{keyword}}」",
     "typeHeading": "文件类型（可选）",
     "types": {
       "image": "图片",

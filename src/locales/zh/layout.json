@@ -8,6 +8,7 @@
     "nav": {
       "home": "首页",
       "allFiles": "全部文件",
+      "aiAssistant": "AI 知识问答",
       "transfer": "传输",
       "storage": "云存储配置",
       "favorites": "我的收藏",
@@ -36,6 +37,7 @@
   "breadcrumb": {
     "home": "首页",
     "allFiles": "全部文件",
+    "aiAssistant": "AI 知识问答",
     "transfer": "传输",
     "storage": "云存储配置",
     "settings": "设置",

@@ -15,6 +15,7 @@ import {
   Image,
   Music,
   Search,
+  Sparkles,
   Video,
   X,
 } from 'lucide-react'
@@ -115,6 +116,13 @@ export function CommandMenu() {
     navigate(buildFilesSearchHref(slug, q, scopeId))
   }
 
+  const submitToAiSearch = () => {
+    if (!slug) return
+    const q = keyword.trim()
+    setOpen(false)
+    navigate(q ? `/w/${slug}/ai?q=${encodeURIComponent(q)}` : `/w/${slug}/ai`)
+  }
+
   /** 清空关键字并恢复为「全部」类型 */
   const clearSearch = () => {
     setKeyword('')
@@ -194,6 +202,19 @@ export function CommandMenu() {
       </div>
 
       <CommandList className='max-h-[min(380px,55vh)]'>
+        <CommandGroup heading={t('commandMenu.aiHeading')}>
+          <CommandItem
+            value='ai-hybrid-rag-search'
+            onSelect={submitToAiSearch}
+          >
+            <Sparkles className='size-4 text-primary' />
+            <span>
+              {hasKeyword
+                ? t('commandMenu.aiSearchWithKeyword', { keyword: keyword.trim() })
+                : t('commandMenu.aiSearchDefault')}
+            </span>
+          </CommandItem>
+        </CommandGroup>
         {scopeId === 'all' ? (
           <CommandGroup heading={t('commandMenu.typeHeading')}>
             {FILE_TYPE_META.map(({ id, icon: Icon }) => {

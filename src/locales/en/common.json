@@ -36,6 +36,9 @@
     "placeholderScoped": "Type keywords…",
     "clear": "Clear",
     "closeAria": "Close",
+    "aiHeading": "AI Hybrid Search & QA",
+    "aiSearchDefault": "Open AI Knowledge QA (ACL Hybrid RAG + PDF Page Citations)",
+    "aiSearchWithKeyword": "Ask AI Knowledge Base about \"{{keyword}}\"",
     "typeHeading": "File type (optional)",
     "types": {
       "image": "Image",

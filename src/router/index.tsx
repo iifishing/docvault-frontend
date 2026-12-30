@@ -13,6 +13,7 @@ import SharePage from '@/pages/share'
 import FileCollectionPublicPage from '@/pages/collection'
 import StoragePage from '@/pages/storage'
 import TransferPage from '@/pages/transfer'
+import AiWorkspacePage from '@/pages/ai'
 import {
   createBrowserRouter,
   Navigate,
@@ -271,6 +272,14 @@ export const router = createBrowserRouter([
       {
         path: 'transfer',
         element: <TransferPage />,
+      },
+      {
+        path: 'ai',
+        element: (
+          <ProtectedRoute requiredPermission='file:read'>
+            <AiWorkspacePage />
+          </ProtectedRoute>
+        ),
       },
     ],
   },

@@ -52,13 +52,41 @@ function createNavigationSession(currentFile: FileItem, files: FileItem[]) {
   return sessionId
 }
 
+export function getDefaultPreviewBaseUrl(): string {
+  const apiBase = import.meta.env.VITE_API_BASE_URL || ''
+  return apiBase.replace(/\/+$/, '')
+}
+
 /**
- * 通过短时预览令牌打开文件预览页
+ * 签发短时预览令牌并构造支持 PDF.js 页码跳转（?page=N）与内嵌模式（?embed=1）的预览 URL
+ */
+export async function resolveFilePreviewUrl(
+  fileId: string,
+  previewBaseUrl: string = getDefaultPreviewBaseUrl(),
+  pageNo?: number,
+  embed = false
+): Promise<string> {
+  const token = await getPreviewToken(fileId)
+  const params = new URLSearchParams()
+  params.set('previewToken', token)
+  if (pageNo && Number.isInteger(pageNo) && pageNo > 0) {
+    params.set('page', String(pageNo))
+  }
+  if (embed) {
+    params.set('embed', '1')
+  }
+  const normalizedBase = previewBaseUrl.replace(/\/+$/, '')
+  return `${normalizedBase}/preview/${fileId}?${params.toString()}`
+}
+
+/**
+ * 通过短时预览令牌打开文件预览页（支持可选 PDF.js 目标页码定位）
  */
 export async function openFilePreviewWithToken(
   file: FileItem,
   previewBaseUrl: string,
-  navigationFiles: FileItem[] = []
+  navigationFiles: FileItem[] = [],
+  pageNo?: number
 ) {
   const fileId = file.id
   const navigationSession = createNavigationSession(file, navigationFiles)
@@ -74,7 +102,11 @@ export async function openFilePreviewWithToken(
     const navigationParam = navigationSession
       ? `&navSession=${encodeURIComponent(navigationSession)}`
       : ''
-    const previewUrl = `${previewBaseUrl}/preview/${fileId}?previewToken=${encodeURIComponent(token)}${navigationParam}`
+    const pageParam =
+      pageNo && Number.isInteger(pageNo) && pageNo > 0
+        ? `&page=${pageNo}`
+        : ''
+    const previewUrl = `${previewBaseUrl}/preview/${fileId}?previewToken=${encodeURIComponent(token)}${navigationParam}${pageParam}`
     previewWindow.location.href = previewUrl
   } catch (error) {
     previewWindow.close()
