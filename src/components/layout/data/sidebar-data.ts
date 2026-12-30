@@ -15,6 +15,8 @@ import {
   RiServerLine,
   RiShareFill,
   RiShareLine,
+  RiSparkling2Fill,
+  RiSparkling2Line,
   RiStarFill,
   RiStarLine,
 } from '@remixicon/react'
@@ -40,6 +42,12 @@ export const sidebarData: SidebarData = {
           titleKey: 'sidebar.nav.allFiles',
           url: '/files',
           icon: { line: RiFolderOpenLine, fill: RiFolderOpenFill },
+          permission: 'file:read',
+        },
+        {
+          titleKey: 'sidebar.nav.aiAssistant',
+          url: '/ai',
+          icon: { line: RiSparkling2Line, fill: RiSparkling2Fill },
           permission: 'file:read',
         },
         {

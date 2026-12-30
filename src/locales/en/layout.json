@@ -8,6 +8,7 @@
     "nav": {
       "home": "Home",
       "allFiles": "All files",
+      "aiAssistant": "AI Knowledge QA",
       "transfer": "Transfer",
       "storage": "Storage",
       "favorites": "Favorites",
@@ -36,6 +37,7 @@
   "breadcrumb": {
     "home": "Home",
     "allFiles": "All files",
+    "aiAssistant": "AI Knowledge QA",
     "transfer": "Transfer",
     "storage": "Storage",
     "settings": "Settings",
